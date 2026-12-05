@@ -6,12 +6,12 @@ An English-language, mobile-first personal knowledge feed. Working name and dark
 Open `index.html` for a basic standalone preview. Local-file/browser restrictions may prevent embeds, install or persistent storage; original-source links remain available. For the installable app, publish the folder on HTTPS using GitHub Pages.
 
 ## GitHub deployment
-Repository: Maxi1412/mindstream. Add the remaining prototype files, including `.github/workflows`. Under Settings → Pages, select GitHub Actions as the source. Run the Deploy MindStream workflow. Once Pages reports its actual URL, open it in Android Chrome and use Install app / Add to Home screen. Do not upload progress exports or credentials to a public repo.
+Repository: Maxi1412/mindstream. The selected GitHub Pages source is Deploy from a branch, main, /(root). The PWA files are served directly from the root; no custom deployment workflow is active. The intended URL is https://maxi1412.github.io/mindstream/. Open it in Android Chrome after Pages publishes the commit. Use Install app / Add to Home screen. Do not upload progress exports or credentials to a public repo.
 
 ## Optional daily content refresh
-The starter app requires no key. For automatic discovery, enable YouTube Data API v3 in a Google Cloud project, create a restricted API key and store it as a GitHub Actions repository secret named `YOUTUBE_API_KEY`. Enable Actions and run Refresh educational catalog manually once. The scheduled job requests daily refresh; GitHub does not guarantee exact timing. It checks an allowlisted channel's identity before selecting public embeddable 30–900 second videos. Catalog data older than 30 days is excluded from the app. No video files, captions, or paid book content are copied. The workflow and live key-dependent fetch are not end-to-end tested yet; do not assume production readiness.
+The starter app requires no key. The original discovery script and both workflow templates are preserved, but the templates in docs/workflows/ are inactive. To enable automatic discovery, configure a restricted YouTube Data API v3 key as the YOUTUBE_API_KEY Actions secret and choose a compatible deployment strategy. In branch-source mode, commits made with the built-in GITHUB_TOKEN do not trigger a new Pages build; use the alternative custom Pages workflow only after explicitly switching Pages source to GitHub Actions. No live key-dependent fetch has been validated. The discovery script checks approved public embeddable 30–900 second videos and never downloads video media.
 
-## Features implemented in local prototype
+## Features implemented
 - Vertical scroll-snap, keyboard navigation, one embedded player at a time, external fallback.
 - Ten starter items: six public source video entries, four independently authored concept cards, quizzes and reflection notes.
 - Explore with local search and topic filters, external YouTube search, library, learning progress, goals, streak, review queue, preferences and local export/restore.
